@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 import UniformTypeIdentifiers
 
 struct AppRootView: View {
@@ -72,6 +73,9 @@ struct AppRootView: View {
                     onAddManualCard: { deck in
                         manualCardTargetDeck = deck
                     },
+                    onPasteBulkText: {
+                        importBulkTextFromPasteboard()
+                    },
                     onRetry: { viewModel.reload(context: modelContext) },
                     importStatusMessage: deckImportStatusMessage
                 )
@@ -132,7 +136,7 @@ struct AppRootView: View {
         }
         .fileImporter(
             isPresented: $deckImporterIsPresented,
-            allowedContentTypes: [.json],
+            allowedContentTypes: deckImporterContentTypes,
             allowsMultipleSelection: false,
             onCompletion: handleDeckImport
         )
@@ -148,6 +152,17 @@ struct AppRootView: View {
             }
             .environment(\.recallKitLanguage, language)
         }
+    }
+
+    private var deckImporterContentTypes: [UTType] {
+        var types: [UTType] = [.json, .plainText, .text]
+        if let csvType = UTType(filenameExtension: "csv") {
+            types.append(csvType)
+        }
+        if let tsvType = UTType(filenameExtension: "tsv") {
+            types.append(tsvType)
+        }
+        return types
     }
 
     private func handleDeckImport(_ result: Result<[URL], Error>) {
@@ -166,7 +181,10 @@ struct AppRootView: View {
                 }
             }
 
-            let importedDeck = try ImportedDeckStore.importPackage(from: sourceURL)
+            let importedDeck = try ImportedDeckStore.importAnyPackage(
+                from: sourceURL,
+                languageCode: language.rawValue
+            )
             viewModel.reload(context: modelContext)
             selectedTab = .decks
             deckImportStatusMessage = strings.text("Imported deck: \(importedDeck.deck.title).", "已导入题库：\(importedDeck.deck.title)。")
@@ -209,6 +227,34 @@ struct AppRootView: View {
             deckImportStatusMessage = strings.text(
                 "Could not add card: \(error.localizedDescription)",
                 "无法添加卡片：\(error.localizedDescription)"
+            )
+        }
+    }
+
+    private func importBulkTextFromPasteboard() {
+        let strings = RecallKitStrings(language)
+        guard let rawText = UIPasteboard.general.string,
+              !rawText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            deckImportStatusMessage = strings.text("Clipboard is empty.", "剪贴板为空。")
+            return
+        }
+
+        do {
+            let deck = try ImportedDeckStore.importBulkText(
+                rawText,
+                title: strings.text("Pasted Cards", "粘贴导入的卡片"),
+                languageCode: language.rawValue
+            )
+            viewModel.reload(context: modelContext)
+            selectedTab = .decks
+            deckImportStatusMessage = strings.text(
+                "Imported deck: \(deck.deck.title).",
+                "已导入题库：\(deck.deck.title)。"
+            )
+        } catch {
+            deckImportStatusMessage = strings.text(
+                "Paste import failed: \(error.localizedDescription)",
+                "粘贴导入失败：\(error.localizedDescription)"
             )
         }
     }

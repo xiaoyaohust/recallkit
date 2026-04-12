@@ -17,6 +17,8 @@ targets:
       - path: ../../shared-content
         buildPhase: resources
         type: folder
+    dependencies:
+      - target: RecallKitShareExtension
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.recallkit.app
@@ -29,6 +31,28 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
     scheme:
       gatherCoverageData: false
+  RecallKitShareExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: RecallKitShareExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.recallkit.app.share
+        PRODUCT_NAME: RecallKitShareExtension
+        SWIFT_VERSION: 5.10
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: RecallKitShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: RecallKit
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionActivationRule:
+            NSExtensionActivationSupportsText: true
   RecallKitTests:
     type: bundle.unit-test
     platform: iOS

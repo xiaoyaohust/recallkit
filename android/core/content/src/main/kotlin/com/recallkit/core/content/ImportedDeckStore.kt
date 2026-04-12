@@ -75,6 +75,50 @@ object ImportedDeckStore {
         return deckPackage.toLoadedDeck()
     }
 
+    fun importAnyPackage(
+        context: Context,
+        rawContent: String,
+        sourceName: String,
+        languageCode: String,
+        json: Json,
+    ): LoadedDeck {
+        val deckPackage = runCatching {
+            json.decodeFromString<DeckImportPackage>(rawContent).also(::validate)
+        }.getOrElse {
+            BulkDeckTextImporter.makePackage(
+                rawText = rawContent,
+                options = BulkDeckTextImportOptions(
+                    title = sourceName,
+                    description = "Imported from CSV, TSV, plain text, clipboard, or shared text.",
+                    languageCode = languageCode,
+                ),
+            )
+        }
+
+        writePackage(context, deckPackage, json)
+        return deckPackage.toLoadedDeck()
+    }
+
+    fun importBulkText(
+        context: Context,
+        rawText: String,
+        sourceName: String,
+        languageCode: String,
+        json: Json,
+    ): LoadedDeck {
+        val deckPackage = BulkDeckTextImporter.makePackage(
+            rawText = rawText,
+            options = BulkDeckTextImportOptions(
+                title = sourceName,
+                description = "Imported from CSV, TSV, plain text, clipboard, or shared text.",
+                languageCode = languageCode,
+            ),
+        )
+
+        writePackage(context, deckPackage, json)
+        return deckPackage.toLoadedDeck()
+    }
+
     fun createManualDeck(
         context: Context,
         draft: ManualDeckDraft,

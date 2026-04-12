@@ -113,9 +113,11 @@ class RecallKitAppViewModel(
                     ?.use { it.readText() }
                     ?: error(localizedText(mutableUiState.value.language, "Could not read the selected deck package.", "无法读取所选题库包。"))
 
-                ImportedDeckStore.importPackage(
+                ImportedDeckStore.importAnyPackage(
                     context = getApplication(),
-                    rawJson = rawJson,
+                    rawContent = rawJson,
+                    sourceName = sourceName(uri),
+                    languageCode = mutableUiState.value.language.code,
                     json = json,
                 )
             }.onSuccess { importedDeck ->
@@ -134,6 +136,41 @@ class RecallKitAppViewModel(
                     current.copy(
                         statusMessage = throwable.localizedMessage
                             ?: localizedText(current.language, "Deck import failed.", "题库导入失败。")
+                    )
+                }
+            }
+        }
+    }
+
+    fun importBulkText(
+        rawText: String,
+        sourceName: String = "Pasted cards",
+    ) {
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching {
+                ImportedDeckStore.importBulkText(
+                    context = getApplication(),
+                    rawText = rawText,
+                    sourceName = sourceName,
+                    languageCode = mutableUiState.value.language.code,
+                    json = json,
+                )
+            }.onSuccess { importedDeck ->
+                mutableUiState.update { current ->
+                    current.copy(
+                        statusMessage = localizedText(
+                            current.language,
+                            "Imported deck: ${importedDeck.deck.title}.",
+                            "已导入题库：${importedDeck.deck.title}。"
+                        )
+                    )
+                }
+                loadLibrary()
+            }.onFailure { throwable ->
+                mutableUiState.update { current ->
+                    current.copy(
+                        statusMessage = throwable.localizedMessage
+                            ?: localizedText(current.language, "Text import failed.", "文本导入失败。")
                     )
                 }
             }
@@ -238,5 +275,13 @@ class RecallKitAppViewModel(
             .map { it.trim() }
             .filter { it.isNotEmpty() }
             .distinct()
+    }
+
+    private fun sourceName(uri: Uri): String {
+        return uri.lastPathSegment
+            ?.substringAfterLast('/')
+            ?.substringBeforeLast('.', missingDelimiterValue = uri.lastPathSegment ?: "Imported deck")
+            ?.takeIf { it.isNotBlank() }
+            ?: "Imported deck"
     }
 }

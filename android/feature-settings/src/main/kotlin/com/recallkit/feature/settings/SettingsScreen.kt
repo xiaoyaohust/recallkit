@@ -242,11 +242,11 @@ fun SettingsScreen(
                 OutlinedButton(
                     onClick = {
                         deckImportLauncher.launch(
-                            arrayOf("application/json", "text/json", "text/plain", "*/*")
+                            arrayOf("application/json", "text/json", "text/plain", "text/csv", "text/tab-separated-values", "*/*")
                         )
                     },
                 ) {
-                    Text(localizedText(language, "Import deck package JSON", "导入题库 JSON 包"))
+                    Text(localizedText(language, "Import deck file", "导入题库文件"))
                 }
                 OutlinedButton(
                     onClick = {

@@ -12,6 +12,7 @@ struct DeckListView: View {
     let onImportDeck: () -> Void
     let onCreateManualDeck: () -> Void
     let onAddManualCard: (DeckSummary) -> Void
+    let onPasteBulkText: () -> Void
     let onRetry: () -> Void
     let importStatusMessage: String?
 
@@ -143,11 +144,17 @@ struct DeckListView: View {
                         .tint(.rkPrimary)
 
                         Button(action: onImportDeck) {
-                            Label(strings.text("Import JSON", "导入 JSON"), systemImage: "doc.badge.plus")
+                            Label(strings.text("Import file", "导入文件"), systemImage: "doc.badge.plus")
                         }
                         .buttonStyle(.bordered)
                         .tint(.rkPrimary)
                     }
+
+                    Button(action: onPasteBulkText) {
+                        Label(strings.text("Paste CSV / TSV / text list", "粘贴 CSV / TSV / 文本词表"), systemImage: "doc.on.clipboard")
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(.rkPrimary)
 
                     if let importStatusMessage {
                         Text(importStatusMessage)
@@ -182,6 +189,7 @@ struct DeckListView: View {
             onImportDeck: {},
             onCreateManualDeck: {},
             onAddManualCard: { _ in },
+            onPasteBulkText: {},
             onRetry: {},
             importStatusMessage: nil
         )

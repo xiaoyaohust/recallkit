@@ -66,13 +66,51 @@ enum ImportedDeckStore {
     static func importPackage(from sourceURL: URL, fileManager: FileManager = .default) throws -> LoadedDeck {
         let data = try Data(contentsOf: sourceURL)
         let package = try decodePackage(from: data)
-        try validate(package: package)
+        try writePackage(package, fileManager: fileManager)
+        return makeLoadedDeck(from: package)
+    }
 
-        let targetDirectory = try importedDeckRootURL(fileManager: fileManager)
-            .appendingPathComponent(package.deck.id, isDirectory: true)
-        try fileManager.createDirectory(at: targetDirectory, withIntermediateDirectories: true)
-        try data.write(to: targetDirectory.appendingPathComponent(packageFileName), options: .atomic)
+    @discardableResult
+    static func importAnyPackage(
+        from sourceURL: URL,
+        languageCode: String,
+        fileManager: FileManager = .default
+    ) throws -> LoadedDeck {
+        let data = try Data(contentsOf: sourceURL)
 
+        if let package = try? decodePackage(from: data) {
+            try writePackage(package, fileManager: fileManager)
+            return makeLoadedDeck(from: package)
+        }
+
+        guard let rawText = String(data: data, encoding: .utf8) else {
+            throw ImportedDeckStoreError.invalidPackage("The selected file is not valid UTF-8 text.")
+        }
+
+        return try importBulkText(
+            rawText,
+            title: sourceURL.deletingPathExtension().lastPathComponent,
+            languageCode: languageCode,
+            fileManager: fileManager
+        )
+    }
+
+    @discardableResult
+    static func importBulkText(
+        _ rawText: String,
+        title: String,
+        languageCode: String,
+        fileManager: FileManager = .default
+    ) throws -> LoadedDeck {
+        let package = try BulkDeckTextImporter.makePackage(
+            rawText: rawText,
+            options: BulkDeckTextImportOptions(
+                title: title,
+                description: "Imported from CSV, TSV, plain text, clipboard, or shared text.",
+                languageCode: languageCode
+            )
+        )
+        try writePackage(package, fileManager: fileManager)
         return makeLoadedDeck(from: package)
     }
 

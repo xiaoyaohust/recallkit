@@ -156,9 +156,11 @@ class SettingsViewModel(
                     ?.bufferedReader()
                     ?.use { it.readText() }
                     ?: error("Could not read the selected deck package.")
-                ImportedDeckStore.importPackage(
+                ImportedDeckStore.importAnyPackage(
                     context = application,
-                    rawJson = rawJson,
+                    rawContent = rawJson,
+                    sourceName = sourceName(uri),
+                    languageCode = mutableUiState.value.language.code,
                     json = json,
                 )
             }.onSuccess { importedDeck ->
@@ -251,5 +253,13 @@ class SettingsViewModel(
 
     private fun Int.floorMod(modulus: Int): Int {
         return ((this % modulus) + modulus) % modulus
+    }
+
+    private fun sourceName(uri: Uri): String {
+        return uri.lastPathSegment
+            ?.substringAfterLast('/')
+            ?.substringBeforeLast('.', missingDelimiterValue = uri.lastPathSegment ?: "Imported deck")
+            ?.takeIf { it.isNotBlank() }
+            ?: "Imported deck"
     }
 }

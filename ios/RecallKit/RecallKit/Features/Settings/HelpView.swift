@@ -32,8 +32,8 @@ struct HelpView: View {
                 helpSection(
                     title: strings.text("2. Choose what to study from Decks", "2. 在题库里选择学习内容"),
                     body: strings.text(
-                        "The Decks list shows card count, new cards, due cards, and completion for each deck. You can create a custom deck, import a deck JSON package, or open a deck detail page to learn, review, and review by tag.",
-                        "题库列表会显示每个 deck 的卡片数量、新卡数量、待复习数量和完成度。你可以新建自定义题库、导入题库 JSON 包，也可以点进题库详情开始学习、复习或按标签复习。"
+                        "The Decks list shows card count, new cards, due cards, and completion for each deck. You can create a custom deck, import JSON/CSV/TSV/TXT files, paste a bulk list from the clipboard, or open a deck detail page to learn, review, and review by tag.",
+                        "题库列表会显示每个 deck 的卡片数量、新卡数量、待复习数量和完成度。你可以新建自定义题库、导入 JSON/CSV/TSV/TXT 文件、从剪贴板粘贴批量词表，也可以点进题库详情开始学习、复习或按标签复习。"
                     )
                 )
 
@@ -80,16 +80,16 @@ struct HelpView: View {
                 helpSection(
                     title: strings.text("8. Offline data and backups", "8. 离线数据和备份"),
                     body: strings.text(
-                        "RecallKit does not require login or network access. Progress and manual decks are stored on this device by default. You can create cards directly from Decks, import a deck JSON package from Decks or Settings, and export a progress backup from Settings.",
-                        "RecallKit 不需要登录，也不依赖网络。学习进度和手动制作的题库默认只保存在本机。你可以从题库页直接制作卡片，也可以从题库页或设置页导入题库 JSON 包，并在设置里导出学习进度备份。"
+                        "RecallKit does not require login or network access. Progress and manual decks are stored on this device by default. You can create cards directly from Decks, import JSON/CSV/TSV/TXT files from Decks or Settings, paste a copied list from Decks, and export a progress backup from Settings. On iOS, the share extension copies shared text so you can return to RecallKit and use Paste.",
+                        "RecallKit 不需要登录，也不依赖网络。学习进度和手动制作的题库默认只保存在本机。你可以从题库页直接制作卡片，也可以从题库页或设置页导入 JSON/CSV/TSV/TXT 文件，从题库页粘贴已复制的词表，并在设置里导出学习进度备份。iOS 分享扩展会把分享文本复制到剪贴板，你回到 RecallKit 后点“粘贴”即可导入。"
                     )
                 )
 
                 jsonExampleSection(
-                    title: strings.text("9. Bulk import JSON example", "9. 批量导入 JSON 示例"),
+                    title: strings.text("9. Bulk import examples", "9. 批量导入示例"),
                     body: strings.text(
-                        "Save a file like this as .json, then import it from Decks or Settings. Make sure deck.id, cards.deckId, and every card.deckId match; cardCount must equal the number of cards; each card id must be unique; front and back cannot be empty.",
-                        "把类似下面的内容保存成 .json 文件，然后从题库页或设置页导入。注意 deck.id、cards.deckId 和每张卡片的 deckId 必须一致；cardCount 必须等于卡片数量；每张卡片的 id 不能重复；front 和 back 不能为空。"
+                        "For CSV/TSV/TXT, use one card per line. The first two columns are front and back; the third column can hold tags. Example: adapt<TAB>适应；调整<TAB>verb. JSON is still supported when you need full deck metadata. Make sure deck.id, cards.deckId, and every card.deckId match; cardCount must equal the number of cards.",
+                        "CSV/TSV/TXT 可以一行一张卡。前两列是正面和背面，第三列可以写标签。例如：adapt<TAB>适应；调整<TAB>verb。需要完整题库信息时仍可使用 JSON。注意 deck.id、cards.deckId 和每张卡片的 deckId 必须一致；cardCount 必须等于卡片数量。"
                     ),
                     example: jsonImportExample
                 )
@@ -145,6 +145,12 @@ struct HelpView: View {
     private var jsonImportExample: String {
         strings.text(
             """
+            CSV / TSV / TXT:
+            front<TAB>back<TAB>tags
+            adapt<TAB>适应；调整<TAB>verb
+            evidence<TAB>证据；根据<TAB>noun
+
+            Full JSON:
             {
               "deck": {
                 "id": "my-english-words",
@@ -205,6 +211,12 @@ struct HelpView: View {
             }
             """,
             """
+            CSV / TSV / TXT:
+            正面<TAB>背面<TAB>标签
+            adapt<TAB>适应；调整<TAB>verb
+            evidence<TAB>证据；根据<TAB>noun
+
+            完整 JSON:
             {
               "deck": {
                 "id": "my-english-words",

@@ -41,6 +41,7 @@ fun RecallKitNavHost(
     onImportDeckPackage: (String) -> Unit,
     onCreateManualDeck: (String, String) -> Unit,
     onAddManualCard: (String, String, String, String, String, String) -> Unit,
+    onPasteBulkText: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val topLevelDestinations = listOf(
@@ -144,11 +145,12 @@ fun RecallKitNavHost(
                     },
                     onImportDeckPackage = {
                         deckImportLauncher.launch(
-                            arrayOf("application/json", "text/json", "text/plain", "*/*")
+                            arrayOf("application/json", "text/json", "text/plain", "text/csv", "text/tab-separated-values", "*/*")
                         )
                     },
                     onCreateManualDeck = onCreateManualDeck,
                     onAddManualCard = onAddManualCard,
+                    onPasteBulkText = onPasteBulkText,
                     onRetry = onRetryLoad,
                     modifier = Modifier.padding(padding),
                 )

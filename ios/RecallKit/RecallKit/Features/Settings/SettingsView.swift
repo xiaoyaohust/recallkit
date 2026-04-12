@@ -93,7 +93,7 @@ struct SettingsView: View {
             }
 
             Section(strings.text("Data", "数据")) {
-                Button(strings.text("Import deck package JSON", "导入题库 JSON 包")) {
+                Button(strings.text("Import deck file", "导入题库文件")) {
                     deckImporterIsPresented = true
                 }
 
@@ -136,7 +136,7 @@ struct SettingsView: View {
         }
         .fileImporter(
             isPresented: $deckImporterIsPresented,
-            allowedContentTypes: [.json],
+            allowedContentTypes: deckImporterContentTypes,
             allowsMultipleSelection: false,
             onCompletion: handleDeckImport
         )
@@ -176,6 +176,17 @@ struct SettingsView: View {
         }
     }
 
+    private var deckImporterContentTypes: [UTType] {
+        var types: [UTType] = [.json, .plainText, .text]
+        if let csvType = UTType(filenameExtension: "csv") {
+            types.append(csvType)
+        }
+        if let tsvType = UTType(filenameExtension: "tsv") {
+            types.append(tsvType)
+        }
+        return types
+    }
+
     private func syncNotification(isEnabled: Bool) {
         let selectedLanguage = notificationLanguage
         Task {
@@ -207,7 +218,10 @@ struct SettingsView: View {
                 }
             }
 
-            let importedDeck = try ImportedDeckStore.importPackage(from: sourceURL)
+            let importedDeck = try ImportedDeckStore.importAnyPackage(
+                from: sourceURL,
+                languageCode: language.rawValue
+            )
             onProgressReset()
             statusMessage = strings.text("Imported deck: \(importedDeck.deck.title).", "已导入题库：\(importedDeck.deck.title)。")
         } catch {

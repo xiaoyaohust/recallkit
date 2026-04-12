@@ -15,6 +15,7 @@
 		23E4AF94DC2A5FC5F9496041 /* StudyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9502C84277C80A32E8446DA8 /* StudyModels.swift */; };
 		2662DA17D52AA16D893B5EBC /* CardSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081FCA40791B64F3C1E8E0C0 /* CardSearchView.swift */; };
 		2BB3FC68CB56B4EAE1552AAA /* shared-content in Resources */ = {isa = PBXBuildFile; fileRef = 1D9235CEED5EE38D7FFD3863 /* shared-content */; };
+		300BFB749A1B8B93D7D139B9 /* RecallKitShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FC75AB3144B3F178450E42E1 /* RecallKitShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		34B94CDC821C095CA677B685 /* StudySessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185F4AE3F4ED789866FC8E0A /* StudySessionStore.swift */; };
 		3C4184C4150A44A79EC08249 /* AppRootViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AB5F5F601A740729558B06 /* AppRootViewModel.swift */; };
 		3DCC7A93D26A1EF9C879B902 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4506E9FCE204177B99BF1BBF /* HelpView.swift */; };
@@ -31,6 +32,7 @@
 		7F85047040084DC2FBC9E08E /* RecallKitTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54C34BA7756A832A232847F5 /* RecallKitTheme.swift */; };
 		867DF48444A3D1EE67AFEBC5 /* StudySessionRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7092F8B1B1041EE0AA66A7E /* StudySessionRecord.swift */; };
 		86C3F591528E51595FFCB123 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4738BBBEC33F393CD3CC7870 /* StatsView.swift */; };
+		87EC7217A4001FE3F791C29B /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8427FEBB2FB2E70D4F89AA1 /* ShareViewController.swift */; };
 		8A517E58ECD095615359D044 /* CardSearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAB7F381FEAB4B2738983F29 /* CardSearchViewModel.swift */; };
 		8CA8FE0FEFE341ACA7850403 /* LocalDataResetter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CD39336AB811A38250D3DC2 /* LocalDataResetter.swift */; };
 		8FF5983FE4D506EFF0163934 /* ManualDeckEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1DADBB3F227DE0CB761967 /* ManualDeckEditorView.swift */; };
@@ -42,6 +44,7 @@
 		B1D771E6D392AAFE9B2189AD /* RecallKitTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = A223551159F8B2CE3DECC393 /* RecallKitTab.swift */; };
 		B396F2FC2708E42580538C4F /* Deck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61DAAFFC08EFE365E969D0D3 /* Deck.swift */; };
 		B4AB0A3A4A861B8C2516CDF0 /* LearnSessionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A829FEE441D52F5936F5C8FF /* LearnSessionViewModel.swift */; };
+		B8240331FE685B2606DCAF24 /* BulkDeckTextImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71AF6F6E0374E880B5284E75 /* BulkDeckTextImporter.swift */; };
 		BB8A96C21CBE68609D686AC0 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FDEB13A3493030CC5490187 /* SettingsView.swift */; };
 		C10E9C3520AD4BB2A8FC6E87 /* DeckListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAB8B17E513917E9866EC3B9 /* DeckListView.swift */; };
 		D135971734FEC01CE536F84E /* RecallKitJSONDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBB8EE5263FB422CCCA24F3 /* RecallKitJSONDocument.swift */; };
@@ -62,7 +65,28 @@
 			remoteGlobalIDString = DBACECDA6C80867BEC4E1277;
 			remoteInfo = RecallKit;
 		};
+		DDF44270DB50DD99069F84F5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 40B228A78AAC314E8A6F7536 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F9F0B9CDA3CBDB1EA59764E3;
+			remoteInfo = RecallKitShareExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		32790E5EF58CE761D48D2E89 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				300BFB749A1B8B93D7D139B9 /* RecallKitShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		081FCA40791B64F3C1E8E0C0 /* CardSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSearchView.swift; sourceTree = "<group>"; };
@@ -85,6 +109,7 @@
 		5EFCD671CA4D7732F537C7C2 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
 		61DAAFFC08EFE365E969D0D3 /* Deck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deck.swift; sourceTree = "<group>"; };
 		6416589E11EA168F8A20A8CD /* CardProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardProgressStore.swift; sourceTree = "<group>"; };
+		71AF6F6E0374E880B5284E75 /* BulkDeckTextImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulkDeckTextImporter.swift; sourceTree = "<group>"; };
 		7C1DADBB3F227DE0CB761967 /* ManualDeckEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualDeckEditorView.swift; sourceTree = "<group>"; };
 		7FDEB13A3493030CC5490187 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		8EF43DAC930A592CBCE4E296 /* RecallKitPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallKitPanel.swift; sourceTree = "<group>"; };
@@ -100,6 +125,7 @@
 		B0A55EC2AE009AFEA55718B6 /* Color+RecallKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+RecallKit.swift"; sourceTree = "<group>"; };
 		B27AA6C47280427836909889 /* ReviewSessionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewSessionViewModel.swift; sourceTree = "<group>"; };
 		B971D1EBE591F1B684DF2B62 /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
+		BB3B1ED5FD8ED38A0BCE28B1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BB7FF1269E077165D1E94143 /* StatsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsViewModel.swift; sourceTree = "<group>"; };
 		BCD02976B5D3F1941B5BF3A9 /* RecallKitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RecallKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BF0402183363EC6309BAD190 /* DeckImportPackage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckImportPackage.swift; sourceTree = "<group>"; };
@@ -108,8 +134,10 @@
 		D0CE4EE7C312682606819052 /* LocalNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNotificationScheduler.swift; sourceTree = "<group>"; };
 		D2141982779BC0FD2B3B50CB /* DeckDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckDetailView.swift; sourceTree = "<group>"; };
 		D7C94613B39DA376BC025414 /* SpacedRepetitionScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpacedRepetitionScheduler.swift; sourceTree = "<group>"; };
+		D8427FEBB2FB2E70D4F89AA1 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		F6D12F3F7A328FAC008B483B /* ImportedDeckStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportedDeckStore.swift; sourceTree = "<group>"; };
 		FAB7F381FEAB4B2738983F29 /* CardSearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSearchViewModel.swift; sourceTree = "<group>"; };
+		FC75AB3144B3F178450E42E1 /* RecallKitShareExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = RecallKitShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FCAA5FD7312F7BC120F5283C /* AppRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRootView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -147,6 +175,15 @@
 				B971D1EBE591F1B684DF2B62 /* ReviewView.swift */,
 			);
 			path = Review;
+			sourceTree = "<group>";
+		};
+		2478827838956D6B420D28E1 /* RecallKitShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				BB3B1ED5FD8ED38A0BCE28B1 /* Info.plist */,
+				D8427FEBB2FB2E70D4F89AA1 /* ShareViewController.swift */,
+			);
+			path = RecallKitShareExtension;
 			sourceTree = "<group>";
 		};
 		26016F0C200369A86A925744 /* Resources */ = {
@@ -253,6 +290,7 @@
 			children = (
 				1D9235CEED5EE38D7FFD3863 /* shared-content */,
 				D8B5CC557246590BA235AA27 /* RecallKit */,
+				2478827838956D6B420D28E1 /* RecallKitShareExtension */,
 				EFBA25096EF8CA456B3A0109 /* RecallKitTests */,
 				FECB57E03BE28DBD2723BEBC /* Products */,
 			);
@@ -261,6 +299,7 @@
 		CB45F3671F4224A19E707CCD /* Content */ = {
 			isa = PBXGroup;
 			children = (
+				71AF6F6E0374E880B5284E75 /* BulkDeckTextImporter.swift */,
 				133E3808D0BD4FADB013BBDA /* BundleDeckLoader.swift */,
 				9154DADFE8153DC6FDDDFF35 /* ContentVersionStore.swift */,
 				F6D12F3F7A328FAC008B483B /* ImportedDeckStore.swift */,
@@ -353,6 +392,7 @@
 			isa = PBXGroup;
 			children = (
 				45FEF73C98F9790953647D90 /* RecallKit.app */,
+				FC75AB3144B3F178450E42E1 /* RecallKitShareExtension.appex */,
 				BCD02976B5D3F1941B5BF3A9 /* RecallKitTests.xctest */,
 			);
 			name = Products;
@@ -386,10 +426,12 @@
 			buildPhases = (
 				890431036E5A6E37FC132645 /* Sources */,
 				9FC84984DD175945355BF26D /* Resources */,
+				32790E5EF58CE761D48D2E89 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				17EC5D217D1A50091A6F0B15 /* PBXTargetDependency */,
 			);
 			name = RecallKit;
 			packageProductDependencies = (
@@ -397,6 +439,23 @@
 			productName = RecallKit;
 			productReference = 45FEF73C98F9790953647D90 /* RecallKit.app */;
 			productType = "com.apple.product-type.application";
+		};
+		F9F0B9CDA3CBDB1EA59764E3 /* RecallKitShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C604F73F9E9DBA6490C888D8 /* Build configuration list for PBXNativeTarget "RecallKitShareExtension" */;
+			buildPhases = (
+				D21357172A751FAC8CC9471F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RecallKitShareExtension;
+			packageProductDependencies = (
+			);
+			productName = RecallKitShareExtension;
+			productReference = FC75AB3144B3F178450E42E1 /* RecallKitShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -413,6 +472,9 @@
 					DBACECDA6C80867BEC4E1277 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
+					};
+					F9F0B9CDA3CBDB1EA59764E3 = {
+						DevelopmentTeam = "";
 					};
 				};
 			};
@@ -431,6 +493,7 @@
 			projectRoot = "";
 			targets = (
 				DBACECDA6C80867BEC4E1277 /* RecallKit */,
+				F9F0B9CDA3CBDB1EA59764E3 /* RecallKitShareExtension */,
 				74ECFF3679ADE11EC2C048A9 /* RecallKitTests */,
 			);
 		};
@@ -463,6 +526,7 @@
 			files = (
 				5FE17F82A0F2FB1BD7EE3FF5 /* AppRootView.swift in Sources */,
 				3C4184C4150A44A79EC08249 /* AppRootViewModel.swift in Sources */,
+				B8240331FE685B2606DCAF24 /* BulkDeckTextImporter.swift in Sources */,
 				D1BF854FB078C3E59985D202 /* BundleDeckLoader.swift in Sources */,
 				EEFD3DC1024F284D84523384 /* Card.swift in Sources */,
 				D2AA41776D5CD5A4218BD16A /* CardProgressRecord.swift in Sources */,
@@ -513,9 +577,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D21357172A751FAC8CC9471F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				87EC7217A4001FE3F791C29B /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		17EC5D217D1A50091A6F0B15 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F9F0B9CDA3CBDB1EA59764E3 /* RecallKitShareExtension */;
+			targetProxy = DDF44270DB50DD99069F84F5 /* PBXContainerItemProxy */;
+		};
 		29AE4542FACC089E703CC0ED /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = DBACECDA6C80867BEC4E1277 /* RecallKit */;
@@ -546,6 +623,26 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		7A6D7A237908529B82A0B7D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = RecallKitShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.recallkit.app.share;
+				PRODUCT_NAME = RecallKitShareExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.1;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
 		};
 		7CE47426A78A1BB85D5B5862 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -643,6 +740,26 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RecallKit.app/RecallKit";
 			};
 			name = Debug;
+		};
+		BD62AC9FFA1D2F4FE39D3D0E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = RecallKitShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.recallkit.app.share;
+				PRODUCT_NAME = RecallKitShareExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.1;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
 		};
 		CE7F0A8FFBA9EEDF2F96D08B /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -742,6 +859,15 @@
 			buildConfigurations = (
 				CE7F0A8FFBA9EEDF2F96D08B /* Debug */,
 				7CE47426A78A1BB85D5B5862 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C604F73F9E9DBA6490C888D8 /* Build configuration list for PBXNativeTarget "RecallKitShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A6D7A237908529B82A0B7D1 /* Debug */,
+				BD62AC9FFA1D2F4FE39D3D0E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

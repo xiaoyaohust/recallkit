@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.recallkit.core.designsystem.RecallKitPanel
@@ -61,12 +62,14 @@ fun DeckListScreen(
     onImportDeckPackage: () -> Unit,
     onCreateManualDeck: (String, String) -> Unit,
     onAddManualCard: (String, String, String, String, String, String) -> Unit,
+    onPasteBulkText: (String) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var selectedDeckId by rememberSaveable { mutableStateOf<String?>(null) }
     var manualDeckDialogVisible by rememberSaveable { mutableStateOf(false) }
     var manualCardTargetDeckId by rememberSaveable { mutableStateOf<String?>(null) }
+    val clipboardManager = LocalClipboardManager.current
     val selectedDeck = decks.firstOrNull { it.deck.id == selectedDeckId }
     val manualCardTargetDeck = decks.firstOrNull { it.deck.id == manualCardTargetDeckId }
 
@@ -110,6 +113,9 @@ fun DeckListScreen(
                 importStatusMessage = importStatusMessage,
                 onImportDeckPackage = onImportDeckPackage,
                 onCreateManualDeck = { manualDeckDialogVisible = true },
+                onPasteBulkText = {
+                    onPasteBulkText(clipboardManager.getText()?.text.orEmpty())
+                },
             )
 
             when {
@@ -176,6 +182,7 @@ private fun ImportDeckPanel(
     importStatusMessage: String?,
     onImportDeckPackage: () -> Unit,
     onCreateManualDeck: () -> Unit,
+    onPasteBulkText: () -> Unit,
 ) {
     RecallKitPanel {
         Text(localizedText(language, "Have your own deck?", "有自己的题库吗？"), style = MaterialTheme.typography.titleLarge)
@@ -189,8 +196,11 @@ private fun ImportDeckPanel(
                 Text(localizedText(language, "Create custom deck", "新建自定义题库"))
             }
             OutlinedButton(onClick = onImportDeckPackage) {
-                Text(localizedText(language, "Import JSON", "导入 JSON"))
+                Text(localizedText(language, "Import file", "导入文件"))
             }
+        }
+        OutlinedButton(onClick = onPasteBulkText) {
+            Text(localizedText(language, "Paste CSV / TSV / text list", "粘贴 CSV / TSV / 文本词表"))
         }
         importStatusMessage?.let { message ->
             Text(
@@ -592,6 +602,7 @@ private fun DeckListPreview() {
             onImportDeckPackage = {},
             onCreateManualDeck = { _, _ -> },
             onAddManualCard = { _, _, _, _, _, _ -> },
+            onPasteBulkText = {},
             onRetry = {},
         )
     }
