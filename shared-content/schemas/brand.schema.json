@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recallkit.app/schemas/brand.schema.json",
+  "title": "RecallKit Brand Profile",
+  "type": "object",
+  "required": [
+    "id",
+    "appName",
+    "tagline",
+    "vertical",
+    "bundleIdSuffix",
+    "primaryColor",
+    "backgroundColor",
+    "surfaceColor"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "appName": { "type": "string" },
+    "tagline": { "type": "string" },
+    "vertical": { "type": "string" },
+    "bundleIdSuffix": { "type": "string" },
+    "primaryColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "backgroundColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "surfaceColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+  },
+  "additionalProperties": false
+}

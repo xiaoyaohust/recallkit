@@ -1,0 +1,10 @@
+{
+  "id": "driving",
+  "appName": "RecallKit Driving",
+  "tagline": "Offline review for driving theory and road signs",
+  "vertical": "driving",
+  "bundleIdSuffix": ".driving",
+  "primaryColor": "#245C73",
+  "backgroundColor": "#F3F6F7",
+  "surfaceColor": "#FFFFFF"
+}

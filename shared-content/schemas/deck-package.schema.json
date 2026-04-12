@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recallkit.app/schemas/deck-package.schema.json",
+  "title": "RecallKit Deck Import Package",
+  "type": "object",
+  "required": ["deck", "cards"],
+  "properties": {
+    "deck": {
+      "$ref": "deck.schema.json"
+    },
+    "cards": {
+      "$ref": "cards.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

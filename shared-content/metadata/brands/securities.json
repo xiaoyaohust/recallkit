@@ -1,0 +1,10 @@
+{
+  "id": "securities",
+  "appName": "RecallKit Securities",
+  "tagline": "Offline review for securities and finance exams",
+  "vertical": "finance",
+  "bundleIdSuffix": ".securities",
+  "primaryColor": "#6B5438",
+  "backgroundColor": "#F7F2E9",
+  "surfaceColor": "#FFFDF9"
+}

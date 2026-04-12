@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recallkit.app/schemas/scheduler-cases.schema.json",
+  "title": "RecallKit Scheduler Cases",
+  "type": "object",
+  "required": ["version", "cases"],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/schedulerCase"
+      }
+    }
+  },
+  "$defs": {
+    "schedulerCase": {
+      "type": "object",
+      "required": ["id", "mode", "rating", "input", "expected"],
+      "properties": {
+        "id": { "type": "string" },
+        "mode": {
+          "type": "string",
+          "enum": ["learn", "review"]
+        },
+        "rating": {
+          "type": "string",
+          "enum": ["again", "hard", "good"]
+        },
+        "input": {
+          "$ref": "#/$defs/progress"
+        },
+        "expected": {
+          "$ref": "#/$defs/progress"
+        }
+      },
+      "additionalProperties": false
+    },
+    "progress": {
+      "type": "object",
+      "required": [
+        "status",
+        "easinessFactor",
+        "intervalDays",
+        "repetitionCount",
+        "lapseCount",
+        "lastResult"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["new", "learning", "review", "mastered"]
+        },
+        "easinessFactor": {
+          "type": "number"
+        },
+        "intervalDays": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "repetitionCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lapseCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastResult": {
+          "type": ["string", "null"],
+          "enum": ["again", "hard", "good", null]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

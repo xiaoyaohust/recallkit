@@ -1,0 +1,12 @@
+.DS_Store
+.idea/
+.vscode/
+
+ios/**/build/
+ios/**/DerivedData/
+
+android/.gradle/
+android/**/build/
+android/local.properties
+
+*.iml

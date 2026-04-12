@@ -1,0 +1,10 @@
+{
+  "id": "starter",
+  "appName": "RecallKit",
+  "tagline": "Offline spaced repetition for focused study",
+  "vertical": "starter",
+  "bundleIdSuffix": ".starter",
+  "primaryColor": "#2F6B5F",
+  "backgroundColor": "#F6F2E8",
+  "surfaceColor": "#FFFDFC"
+}

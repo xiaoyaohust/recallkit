@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "new-card-good-first-pass",
+      "mode": "learn",
+      "rating": "good",
+      "input": {
+        "status": "new",
+        "easinessFactor": 2.3,
+        "intervalDays": 0,
+        "repetitionCount": 0,
+        "lapseCount": 0,
+        "lastResult": null
+      },
+      "expected": {
+        "status": "review",
+        "easinessFactor": 2.33,
+        "intervalDays": 1,
+        "repetitionCount": 1,
+        "lapseCount": 0,
+        "lastResult": "good"
+      }
+    },
+    {
+      "id": "learning-card-hard",
+      "mode": "learn",
+      "rating": "hard",
+      "input": {
+        "status": "learning",
+        "easinessFactor": 2.3,
+        "intervalDays": 1,
+        "repetitionCount": 1,
+        "lapseCount": 0,
+        "lastResult": "good"
+      },
+      "expected": {
+        "status": "learning",
+        "easinessFactor": 2.25,
+        "intervalDays": 1,
+        "repetitionCount": 2,
+        "lapseCount": 0,
+        "lastResult": "hard"
+      }
+    },
+    {
+      "id": "review-card-again",
+      "mode": "review",
+      "rating": "again",
+      "input": {
+        "status": "review",
+        "easinessFactor": 2.5,
+        "intervalDays": 6,
+        "repetitionCount": 4,
+        "lapseCount": 1,
+        "lastResult": "good"
+      },
+      "expected": {
+        "status": "learning",
+        "easinessFactor": 2.3,
+        "intervalDays": 1,
+        "repetitionCount": 0,
+        "lapseCount": 2,
+        "lastResult": "again"
+      }
+    }
+  ]
+}

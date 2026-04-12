@@ -1,0 +1,20 @@
+{
+  "id": "starter-basic-english",
+  "title": "Basic English Starter",
+  "subtitle": "30 everyday words to validate the study flow",
+  "category": "language",
+  "description": "A starter deck with practical English vocabulary. It is intentionally small, generic, and easy to replace with future vertical content such as driving, finance, or nursing decks.",
+  "language": "en",
+  "version": "1.0.0",
+  "cardCount": 30,
+  "estimatedMinutes": 12,
+  "icon": "book.closed",
+  "accentColor": "#2F6B5F",
+  "tags": [
+    "starter",
+    "language",
+    "vocabulary"
+  ],
+  "sortOrder": 10,
+  "contentHash": "starter-basic-english-v1"
+}

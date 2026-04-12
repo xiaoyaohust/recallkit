@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-04-10T00:00:00Z",
+  "decks": [
+    {
+      "id": "starter-basic-english",
+      "path": "decks/starter/basic-english",
+      "title": "Basic English Starter",
+      "subtitle": "30 everyday words to validate the study flow",
+      "category": "language",
+      "description": "A small starter deck used to validate the offline study experience before vertical decks are added.",
+      "language": "en",
+      "version": "1.0.0",
+      "cardCount": 30,
+      "estimatedMinutes": 12,
+      "icon": "book.closed",
+      "accentColor": "#2F6B5F",
+      "tags": [
+        "starter",
+        "language",
+        "mvp"
+      ],
+      "sortOrder": 10,
+      "contentHash": "starter-basic-english-v1"
+    }
+  ]
+}

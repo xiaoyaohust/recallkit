@@ -1,0 +1,10 @@
+{
+  "id": "toefl",
+  "appName": "RecallKit TOEFL",
+  "tagline": "Offline vocabulary and concept review for TOEFL",
+  "vertical": "language",
+  "bundleIdSuffix": ".toefl",
+  "primaryColor": "#5A6F3B",
+  "backgroundColor": "#F6F3EA",
+  "surfaceColor": "#FFFDFC"
+}
